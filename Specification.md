@@ -47,6 +47,8 @@ A `Comment` request goes through the same procedure as a `Search` request. The d
 
 A `Download` request is handled the same way as a `Comment` request. If an animation was not found, an error is returned, otherwise the animation itself.
 
+![Download sequence](https://raw.githubusercontent.com/aliras1/quetzalcoatl/main/docs/diagrams/Model!Collaboration8!Interaction1!DownloadSeq_8.svg)
+
 ### Upload
 
 `Upload` also needs authentication. If it was successful, the to be uploaded data is parsed and verified by `CaffParser`. If the file was invalid an error is returned right away. If it was a valid CAFF file then `CaffParser` returns the preview images, and `WebApp` stores them along with the animation file in `CaffData`.
