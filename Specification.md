@@ -1,0 +1,66 @@
+# Design
+The quetzalcoatl system consists of two main parts. It has a mobile client and a backend. The client communicates with the backend via REST calls.
+
+## Components
+
+The backend has multiple software components to handle the use-cases defined previously.
+* The `Authentication` component is responsible for authenticating users and handling their session data. It is a security critical component since if it was malfunctioning, malicious users could impersonate others. Thus it has maximum priority to ensure the integrity of this component. In order to let users to register and login, it is in direct connection with the `UserData` component via `ManageUserData` interface. `Authentication` has two REST interfaces:
+  * `SignUp` interface allows users to register. If their identity, i.e. name is unique then their credentials will be stored with `ManageUserData`, and it will create a new session for the user. The session is addressed by a token, which is sent to the user in the HTTP response.
+  * `SignIn` interface allows users to login. If their credentials are correct according to `ManageUserData`, a new session is created the same way as described above.
+* `UserData` serves as a storage component for user related data. It is a security critical component because we do not want to allow the possibility of leaking user passwords in case of an incident. It provides a `ManageUserData` interface which is used by `Authentication`.
+* `WebApp` serves all operations that need authentication. It is security critical component because it has the responsibility to escape any incoming data from a `Comment` request. On any incoming request, it checks if the request's `session_token` is valid through a `UserSession` interface which is provided by `Authentication`. Some operations (Edit and Delete) also need to be authorized because only admins are capable of such operations. `WebApp` authorizes these requests via `IAuthorize` which is provided by the `AccessControl` component. After a request has been authenticated and/or authorized `WebApp` can fetch, create and modify the application's content data via a `ManageCaffData` interface which is provided by `CaffData`. If a new animation is to be uploaded, `WebApp` tries to parse it first with `CaffParser`.
+* `AccessControl` is a security critical component which is responsible for authorizing user requests. Its integrity has the highest importance class in the system because if it was not working correctly, anyone would be able to perform admin operations.
+* `CaffData` is another type of storage component. It is used to store CAFF animations and animation related data like preview pictures and comments.
+* `CaffParser` is a native component which parses and verifies CAFF files. It has maximum importance to ensure that this component can have no side effects besides parsing potentially malicious CAFF files.
+
+![UMLSec component diagram of quetzalcoatl](https://raw.githubusercontent.com/aliras1/quetzalcoatl/main/docs/diagrams/Component_Diagram.SVG)
+
+## Sequences
+
+The above section gave a brief overview on what each of the components do. This section elaborates in detail how the components work together to implement each of the use-cases .
+
+### Sign up
+
+As mentioned before, the clients `SignUp` request is handled by `Authenticator`. It verifies with the help of `UserData` that the provided name was unique by trying to store them. If `UserData` reports no errors, a new session is created, and the client receives the session token. Otherwise the backend returns with an error.
+
+![SignUp sequence](https://raw.githubusercontent.com/aliras1/quetzalcoatl/main/docs/diagrams/Model!Collaboration1!Interaction1!SignUpSeq_1.svg)
+
+### Sign in
+
+`SignIn` works in a completely similar way as `SignUp`. The only difference is that `Authenticator` does not try to store the provided credentials again, it just verifies them via `UserData`.
+
+![SignIn sequence](https://raw.githubusercontent.com/aliras1/quetzalcoatl/main/docs/diagrams/Model!Collaboration2!Interaction1!SignInSeq_2.svg)
+
+### Search
+
+A `Search` request is handled by `WebApp`. First, it authenticates the request by taking the `session_token` from it and verifying it with the help of `Authenticator`. If the token was valid, `WebApp` fetches the results of the search defined in the request from `CaffData`. Otherwise an error is returned.
+
+![Search sequence](https://raw.githubusercontent.com/aliras1/quetzalcoatl/main/docs/diagrams/Model!Collaboration7!Interaction1!SearchSeq_7.svg)
+
+### Comment
+
+A `Comment` request goes through the same procedure as a `Search` request. The difference is that instead of fetching search results, `WebApp` uses `CaffData` to create a new comment on the given animation. If the animation was not found, an error is returned.
+
+![Comment sequence](https://raw.githubusercontent.com/aliras1/quetzalcoatl/main/docs/diagrams/Model!Collaboration6!Interaction1!CommentSeq_6.svg)
+
+### Download
+
+A `Download` request is handled the same way as a `Comment` request. If an animation was not found, an error is returned, otherwise the animation itself.
+
+### Upload
+
+`Upload` also needs authentication. If it was successful, the to be uploaded data is parsed and verified by `CaffParser`. If the file was invalid an error is returned right away. If it was a valid CAFF file then `CaffParser` returns the preview images, and `WebApp` stores them along with the animation file in `CaffData`.
+
+![Upload sequence](https://raw.githubusercontent.com/aliras1/quetzalcoatl/main/docs/diagrams/Model!Collaboration5!Interaction1!UploadSeq_5.svg)
+
+### Edit
+
+After a successful authentication, an `Edit` request is authorized with the help of `AccessControl`. If the current user was unauthorized then an error is sent back to the user. Otherwise the specified comment - if available - is modified.
+
+![Edit sequence](https://raw.githubusercontent.com/aliras1/quetzalcoatl/main/docs/diagrams/Model!Collaboration3!Interaction1!EditSeq_3.svg)
+
+### Delete
+
+A `Delete` request is handled the same way as an `Edit` request. The difference is that it only has to validate if the referenced comment exists. Otherwise it returns an error.
+
+![Delete sequence](https://raw.githubusercontent.com/aliras1/quetzalcoatl/main/docs/diagrams/Model!Collaboration4!Interaction1!DeleteSeq_4.svg)
