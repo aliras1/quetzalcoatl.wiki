@@ -100,3 +100,5 @@ After a successful authentication, an `Edit` request is authorized with the help
 A `Delete` request is handled the same way as an `Edit` request. The difference is that it only has to validate if the referenced comment exists. Otherwise it returns an error.
 
 ![Delete sequence](https://raw.githubusercontent.com/aliras1/quetzalcoatl/main/docs/diagrams/Model!Collaboration4!Interaction1!DeleteSeq_4.svg)
+
+![Quetzalcoatl](https://upload.wikimedia.org/wikipedia/commons/8/88/Quetzalcoatl_telleriano.jpg)
