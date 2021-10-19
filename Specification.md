@@ -1,3 +1,37 @@
+# Requirements
+## Safety requirements/Threat analysis:
+ * Confidentality: Biztosítani kell, hogy csak a felhasználó férhessen hozzá a saját adataihoz. Valamint ezeket az adatokat titkosítva kell tárolni. 
+ * Integrity: A felhasználók csak a saját maguk által feltöltött fileokat és kommenteket tudják módosítani, illetve törölni. A többi felhasználóéhoz nincs jogosultságuk. 
+ * Avaibility: A kliens alkalmazásnak egy adott verziószám felett támogatnia kell az operációs rendszert, amin fut.
+ * Authentication: Az alkalmazás használatakor a felhasználónak jelszóval kell igazolnia magát. 
+ * Authorization: Jogosultság vizsgálat. Erre akkor van szükség, ha egy filet vagy kommentet szeretne módosítani egy felhasználó. Ekkor ellenőrizni kell, hogy van e hozzá jogosultsága. Az adminisztrátor módosíthatja bármely felhasználó kommentjét, illetve fileját. 
+ * Auditing: A különböző felhasználókhoz köthető eseményeket naplózzuk, például bejelentkezéseket, file fel- és letöltéseket. 
+ ![dataflow diagram of the system](https://github.com/aliras1/quetzalcoatl/blob/main/docs/diagrams/Sec_Dataflow.png )
+
+A dataflow diagrammon (1.ábra) az asseteket és a köztük lévő kapcsolatokat láthatjuk, valamint azokat a pontokat, ahol a rendszer elleni külső támadásra számíthatunk. (A komponens diagrammon az adatbázisok és az őket kezelő komponensek egynek vannak feltüntetve, míg a dataflow diagrammon annak érdekében, hogy jobban látszódjanak a kritikus helyek kettőként vannak.)
+
+### Abuse cases: (Stride) 
+#### Megszemélyesítés (Spoofing): 
+  * Megpróbálnak más nevében bejelentkezni.
+  * Egy felhasználó megpróbál adminisztrátorként bejelentkezni. 
+  * Megszemélyesítik a felhasználói adatbázist vagy egy másik komponenst es más jelzést adnak vissza a rendszer felé, mint ami az adatbázisból jönne. 
+#### Hamisítás (Tampering):
+ * Megpróbálják megváltoztatni valaki más személyes adatát vagy más által feltöltött filokat és kommenteket. 
+#### Tevékenység letagadása (Repuidation):
+ * Egy adminisztrátor olyan adatokat töröl, amit nem kéne.
+ * Felhasználó nem megfelelően használja a rendszert, esetleg sértő kommentet hagy, majd ezt megpróbálja letagadni.
+#### Szolgáltatás megtagadás (Denial of Service):
+ * Megszemélyesítik az authentikációért felelős komponenst és megtagadják valaki számára a hozzáférést a rendszerbe.
+#### Információ szivárgás (Information disclosure): 
+ * Mások személyes adatait az adatbázishoz hozzáférve kiszivárogtatják. 
+ * Két komponens közti adatáramláskor kívülről belehallgatnak, így adatokat kinyerve a rendszerből. 
+#### Jogosultsági szint emelése (Elevation of privilage):
+ * Az adatbázishoz hozzáférve megemeli valaki a saját jogosultsági szintjét adminisztrátorira. 
+### Biztonsági mechanizmusok:
+ * Authentikáció: Az alkalmazáshoz való hozzáférést egy jelszó alapú authentikációval biztosítjuk, melyhez a felhasználói adatokat titkosítva egy adatbázisban tároljuk. 
+ * Jogosultságok vizsgálata (Authorization): Felhasználói műveletek során egy komponens ellenőrzi, hogy az adott felhasználónak van e jogosultsága a művelet elvégzéséhez. A jogosultság szintjét a felhasználói adatokkal együtt tároljuk. 
+ * Naplózás: Egy komponens naplózza különböző felhasználói tevékenységeket, annak érdekében, hogy a rendszer felé irányuló támadásokat vagy azokat a felhasználókat, akik nem megengedetten próbálják használni az alkalmazást ki lehessen szűrni.
+
 # Design
 The quetzalcoatl system consists of two main parts. It has a mobile client and a backend. The client communicates with the backend via REST calls.
 
