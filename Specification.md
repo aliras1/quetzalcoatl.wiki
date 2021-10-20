@@ -47,7 +47,8 @@ The `admin` is considered to be a `user` too, but it has special rights.
 8. The admin shall be able to delete users. The images uploaded by the users shall be displayed after the deletition of the user too, but the deleted user cannot sign in (see later) anymore
 #### Security related use-cases
 To provide basic security the following use-cases are included into the system:
-9. `Non-admin` users shall be able to `sign up`. Each user can `sign up` only once. During `sign up` the user provides a `username` and a `password`.
+
+ 9. `Non-admin` users shall be able to `sign up`. Each user can `sign up` only once. During `sign up` the user provides a `username` and a `password`.
 10. All users shall be able to sign in. To sign in, the user shall provide their username and password. In case of `Non-admin` users, these credentials are identical to the ones provided by their `sign up`. In case of admins these values shall be defined an other, yet unspecified way. A user cannot access any use cases apart of sign-in and sign-up before signing in.
 
 ## Safety requirements/Threat analysis:
