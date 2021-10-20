@@ -51,14 +51,21 @@ To provide basic security the following use-cases are included into the system:
  9. `Non-admin` users shall be able to `sign up`. Each user can `sign up` only once. During `sign up` the user provides a `username` and a `password`.
 10. All users shall be able to sign in. To sign in, the user shall provide their username and password. In case of `Non-admin` users, these credentials are identical to the ones provided by their `sign up`. In case of admins these values shall be defined an other, yet unspecified way. A user cannot access any use cases apart of sign-in and sign-up before signing in.
 
+![use-case diagram](https://github.com/aliras1/quetzalcoatl/blob/main/docs/diagrams/UseCase.svg)
+
+_Fig. 1: Use-case diagram_
+
 ## Safety requirements/Threat analysis:
  * Confidentality: Biztosítani kell, hogy csak a felhasználó férhessen hozzá a saját adataihoz. Valamint ezeket az adatokat titkosítva kell tárolni. 
  * Integrity: A felhasználók csak a saját maguk által feltöltött fileokat és kommenteket tudják módosítani, illetve törölni. A többi felhasználóéhoz nincs jogosultságuk. 
  * Avaibility: A kliens alkalmazásnak egy adott verziószám felett támogatnia kell az operációs rendszert, amin fut.
  * Authentication: Az alkalmazás használatakor a felhasználónak jelszóval kell igazolnia magát. 
  * Authorization: Jogosultság vizsgálat. Erre akkor van szükség, ha egy filet vagy kommentet szeretne módosítani egy felhasználó. Ekkor ellenőrizni kell, hogy van e hozzá jogosultsága. Az adminisztrátor módosíthatja bármely felhasználó kommentjét, illetve fileját. 
- * Auditing: A különböző felhasználókhoz köthető eseményeket naplózzuk, például bejelentkezéseket, file fel- és letöltéseket. 
+ * Auditing: A különböző felhasználókhoz köthető eseményeket naplózzuk, például bejelentkezéseket, file fel- és letöltéseket.
+
  ![dataflow diagram of the system](https://github.com/aliras1/quetzalcoatl/blob/main/docs/diagrams/Sec_Dataflow.png )
+
+_Fig. 2: Dataflow diagram_
 
 A dataflow diagrammon (1.ábra) az asseteket és a köztük lévő kapcsolatokat láthatjuk, valamint azokat a pontokat, ahol a rendszer elleni külső támadásra számíthatunk. (A komponens diagrammon az adatbázisok és az őket kezelő komponensek egynek vannak feltüntetve, míg a dataflow diagrammon annak érdekében, hogy jobban látszódjanak a kritikus helyek kettőként vannak.)
 
@@ -108,6 +115,8 @@ The backend has multiple software components to handle the use-cases defined pre
 
 ![UMLSec component diagram of quetzalcoatl](https://raw.githubusercontent.com/aliras1/quetzalcoatl/main/docs/diagrams/Component_Diagram.SVG)
 
+_Fig. 1: UMLSec component diagram_
+
 ## Sequences
 
 The above section gave a brief overview on what each of the components do. This section elaborates in detail how the components work together to implement each of the use-cases .
@@ -118,11 +127,16 @@ As mentioned before, the clients `SignUp` request is handled by `Authenticator`.
 
 ![SignUp sequence](https://raw.githubusercontent.com/aliras1/quetzalcoatl/main/docs/diagrams/Model!Collaboration1!Interaction1!SignUpSeq_1.svg)
 
+
+_Fig. 4: SignUp sequence_
+
 ### Sign in
 
 `SignIn` works in a completely similar way as `SignUp`. The only difference is that `Authenticator` does not try to store the provided credentials again, it just verifies them via `UserData`.
 
 ![SignIn sequence](https://raw.githubusercontent.com/aliras1/quetzalcoatl/main/docs/diagrams/Model!Collaboration2!Interaction1!SignInSeq_2.svg)
+
+_Fig. 5: SignIn sequence_
 
 ### Search
 
@@ -130,11 +144,16 @@ A `Search` request is handled by `WebApp`. First, it authenticates the request b
 
 ![Search sequence](https://raw.githubusercontent.com/aliras1/quetzalcoatl/main/docs/diagrams/Model!Collaboration7!Interaction1!SearchSeq_7.svg)
 
+
+_Fig. 6: Search sequence_
+
 ### Comment
 
 A `Comment` request goes through the same procedure as a `Search` request. The difference is that instead of fetching search results, `WebApp` uses `CaffData` to create a new comment on the given animation. If the animation was not found, an error is returned.
 
 ![Comment sequence](https://raw.githubusercontent.com/aliras1/quetzalcoatl/main/docs/diagrams/Model!Collaboration6!Interaction1!CommentSeq_6.svg)
+
+_Fig. 7: Comment sequence_
 
 ### Download
 
@@ -142,11 +161,15 @@ A `Download` request is handled the same way as a `Comment` request. If an anima
 
 ![Download sequence](https://raw.githubusercontent.com/aliras1/quetzalcoatl/main/docs/diagrams/Model!Collaboration8!Interaction1!DownloadSeq_8.svg)
 
+_Fig. 8: Download sequence_
+
 ### Upload
 
 `Upload` also needs authentication. If it was successful, the to be uploaded data is parsed and verified by `CaffParser`. If the file was invalid an error is returned right away. If it was a valid CAFF file then `CaffParser` returns the preview images, and `WebApp` stores them along with the animation file in `CaffData`.
 
 ![Upload sequence](https://raw.githubusercontent.com/aliras1/quetzalcoatl/main/docs/diagrams/Model!Collaboration5!Interaction1!UploadSeq_5.svg)
+
+_Fig. 1: Upload sequence_
 
 ### Edit
 
@@ -154,8 +177,12 @@ After a successful authentication, an `Edit` request is authorized with the help
 
 ![Edit sequence](https://raw.githubusercontent.com/aliras1/quetzalcoatl/main/docs/diagrams/Model!Collaboration3!Interaction1!EditSeq_3.svg)
 
+_Fig. 10: Edit sequence_
+
 ### Delete
 
 A `Delete` request is handled the same way as an `Edit` request. The difference is that it only has to validate if the referenced comment exists. Otherwise it returns an error.
 
 ![Delete sequence](https://raw.githubusercontent.com/aliras1/quetzalcoatl/main/docs/diagrams/Model!Collaboration4!Interaction1!DeleteSeq_4.svg)
+
+_Fig. 10: Delete sequence_
