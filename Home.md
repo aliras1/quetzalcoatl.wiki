@@ -6,5 +6,13 @@ You can find the software specification documentation for the first phase of the
 
 
 ***
-_Have a nice day!_
+>*He was the wind,  
+ the guide and road sweeper of the rain gods, of the masters of the water, of those who brought rain.  
+ And when the wind rose, when the dust rumbled,  
+ and it crack and there was a great din,  
+ it became dark and the wind blew in many directions,  
+ and it thundered;  
+ then it was said:  
+ Quetzalcoatl is wrathful.*
+
 ![have a nice day](https://upload.wikimedia.org/wikipedia/commons/2/23/Quetzalcoatl_V.svg)
