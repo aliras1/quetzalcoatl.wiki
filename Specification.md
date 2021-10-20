@@ -91,6 +91,7 @@ A dataflow diagrammon (1.ábra) az asseteket és a köztük lévő kapcsolatokat
 ### Biztonsági mechanizmusok:
  * Authentikáció: Az alkalmazáshoz való hozzáférést egy jelszó alapú authentikációval biztosítjuk, melyhez a felhasználói adatokat titkosítva egy adatbázisban tároljuk. 
  * Jogosultságok vizsgálata (Authorization): Felhasználói műveletek során egy komponens ellenőrzi, hogy az adott felhasználónak van e jogosultsága a művelet elvégzéséhez. A jogosultság szintjét a felhasználói adatokkal együtt tároljuk.
+ * Titkosított kommunkáció: a jelszavak valamely biztonságos protocollon keresztül (pl. TLS) jutnak el a felhasználótól a szerverig
  * Jelszavak titkosított (hashelt) tárolása
  * Amennyiben webes technológiát használó klienst megvalósítása mellet düntünk, felkészülünk a következők kivédésére:
    * Url alapú XSS támadások
