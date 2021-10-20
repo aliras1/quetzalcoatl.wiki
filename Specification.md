@@ -1,4 +1,55 @@
 # Requirements
+## Functional requirements
+
+### Textual description of requirements
+>  A félév során egy open source alkalmazást kell elkészíteni csapatokban. A projekt célja a tanult módszerek alkalmazása a gyakorlatban, egy biztonságkritikus szoftver teljes tervezési, fejlesztési, és tesztelési folyamatának az elvégzése. Egy olyan online áruházat kell készíteni, amiben egyedi formátumú animált képeket lehet böngészni. A szoftvernek a CAFF (CrySyS Animated File Format) formátumot kell támogatnia. A teljes rendszer kell, hogy tartalmazzon egy HTTP(S) protokollon elérhető távoli szolgáltatást, valamint az ahhoz tartozó webes vagy mobil klienst.
+>
+> Felhasznált formátumok:
+>  * CAFF fájlformátum
+>    * tömörítés nélküli animációformátum
+>    * CIFF képek tárolására alkalmas
+>    * az animációhoz tartozó metaadatokat tárolja
+>    * Példa fájlok a teszteléshez
+>  * CIFF fájlformátum
+>    * tömörítés nélküli képformátum
+>    * pixel informácikat tartalmaz
+>    * a képhez tartozó metaadatokat tárolja
+>
+>  Követelmények:
+>   * Funkcionalitás
+>     * felhasználóknak kell tudni regisztrálni és belépni
+>     * felhasználóknak kell tudni CAFF fájlt feltölteni, letölteni, keresni
+>     * felhasználóknak kell tudni CAFF fájlhoz megjegyzést hozzáfűzni
+>     * a rendszerben legyen adminisztrátor felhasználó, aki tud adatokat módosítani, törölni
+>   * Szerver oldali funkciókövetelmények
+>     * CAFF feldolgozási képesség
+>     * teljesítménymegfontolásokból C/C++ nyelven kell implementálni
+>     * feladat: a CAFF fájlból egy előnézet generálása a webshopban megjelenítéshez
+>   * Kliens oldali követelmények
+>     * vagy egy webes vagy iOS vagy Android implementáció
+
+### Use cases
+#### Actors
+The Quetzalcoatl system has actors of two type:
+  * `User`
+  * `Admin`
+The `admin` is considered to be a `user` too, but it has special rights.
+
+#### The `user` actors  has access to the following use cases
+1. The `user`s shall be able to upload images
+2. The `user`s shall be able to view images and corresponding comments (see later) uploaded by other users including themselves
+3. The `user`s shall be able to search between the uploaded images(regargdless of the uploaders identity)
+4. The `user` shall be able to attach a comment (some unformatted text) to any uploaded image
+#### Use cases only avaialble for `admin`s
+5. The `admin` shall be able to delete any image. The deleted images and the corresponding comments wont be stored anymore in the systems database, and wont be displayed to any users.
+6. The `admin` shall be able to delete any comments. The deleted comments wont be stored anymore in the systems database, and wont be displayed to any users.
+7. The `admin` shall be able to edit comments. The edited comment shall be displayed in their edited form later.
+8. The admin shall be able to delete users. The images uploaded by the users shall be displayed after the deletition of the user too, but the deleted user cannot sign in (see later) anymore
+#### Security related use-cases
+To provide basic security the following use-cases are included into the system:
+9. `Non-admin` users shall be able to `sign up`. Each user can `sign up` only once. During `sign up` the user provides a `username` and a `password`.
+10. All users shall be able to sign in. To sign in, the user shall provide their username and password. In case of `Non-admin` users, these credentials are identical to the ones provided by their `sign up`. In case of admins these values shall be defined an other, yet unspecified way. A user cannot access any use cases apart of sign-in and sign-up before signing in.
+
 ## Safety requirements/Threat analysis:
  * Confidentality: Biztosítani kell, hogy csak a felhasználó férhessen hozzá a saját adataihoz. Valamint ezeket az adatokat titkosítva kell tárolni. 
  * Integrity: A felhasználók csak a saját maguk által feltöltött fileokat és kommenteket tudják módosítani, illetve törölni. A többi felhasználóéhoz nincs jogosultságuk. 
@@ -100,5 +151,3 @@ After a successful authentication, an `Edit` request is authorized with the help
 A `Delete` request is handled the same way as an `Edit` request. The difference is that it only has to validate if the referenced comment exists. Otherwise it returns an error.
 
 ![Delete sequence](https://raw.githubusercontent.com/aliras1/quetzalcoatl/main/docs/diagrams/Model!Collaboration4!Interaction1!DeleteSeq_4.svg)
-
-![Quetzalcoatl](https://upload.wikimedia.org/wikipedia/commons/8/88/Quetzalcoatl_telleriano.jpg)
