@@ -188,9 +188,9 @@ A `Delete` request is handled the same way as an `Edit` request. The difference 
 
 _Fig. 10: Delete sequence_
 
-## Tesztelési terv
+# Tesztelési terv
 
-### Funkcionális tesztelés:
+## Funkcionális tesztelés:
 1.	Teszteset: Regisztráció alapeset
 
 Kiinduló állapot: Megjelenik a regisztrációs képernyő.
