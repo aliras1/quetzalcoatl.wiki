@@ -187,3 +187,94 @@ A `Delete` request is handled the same way as an `Edit` request. The difference 
 ![Delete sequence](https://raw.githubusercontent.com/aliras1/quetzalcoatl/main/docs/diagrams/Model!Collaboration4!Interaction1!DeleteSeq_4.svg)
 
 _Fig. 10: Delete sequence_
+
+Tesztelési terv
+
+Funkcionális tesztelés:
+1.	Teszteset: Regisztráció alapeset
+Kiinduló állapot: Megjelenik a regisztrációs képernyő.
+Teszt lépései: Felhasználó megadja a felhasználónevet és a jelszót, kétszer ugyanazt, és nem létezik még ilyen nevű felhasználó.
+Várható eredmény: A regisztráció sikeresen lefut és létrejön a felhasználó.
+2.	Teszteset: Regisztráció különböző jelszavakkal  
+Kiinduló állapot: Megjelenik a regisztrációs képernyő.
+Teszt lépései: Felhasználó megadja a felhasználónevet és a jelszót. A jelszavak nem egyeznek.
+Várható eredmény: A rendszer hibaüzenetet ad vissza.
+3.	Teszteset: Regisztráció már létező felhasználónévvel
+Kiinduló állapot: Megjelenik a regisztrációs képernyő.
+Teszt lépései: Felhasználó megadja a felhasználónevet és a jelszót, kétszer ugyanazt, de a rendszerben már létezik ilyen felhasználónévvel felhasználó.
+Várható eredmény: A rendszer hibaüzenetet ad vissza.
+4.	Teszteset: Regisztráció üresen hagyott mezővel
+Kiinduló állapot: Megjelenik a regisztrációs képernyő.
+Teszt lépései: Felhasználó üresen hagy egy mezőt és úgy próbálja befejezni a regisztrációt.
+Várható eredmény: A rendszer hibaüzenetet ad vissza.
+5.	Teszteset: Bejelentkezés alapeset
+Kiinduló állapot: Megjelenik a bejelentkező képernyő.
+Teszt lépései: Felhasználó megadja a felhasználónevet és a jelszót is helyesen.
+Várható eredmény: A rendszer bejelentkezteti a felhasználót.
+6.	Teszteset: Bejelentkezés nem létező felhasználónévvel
+Kiinduló állapot: Megjelenik a bejelentkező képernyő.
+Teszt lépései: Felhasználó megadja a felhasználónevet és a jelszót is. A felhasználónevet hibásan.
+Várható eredmény: A rendszer hibaüzenetet ad vissza.
+7.	Teszteset: Bejelentkezés nem megfelelő jelszóval
+Kiinduló állapot: Megjelenik a bejelentkező képernyő.
+Teszt lépései: Felhasználó megadja a felhasználónevet és a jelszót is. A jelszót hibásan.
+Várható eredmény: A rendszer hibaüzenetet ad vissza.
+8.	Teszteset: Bejelentkezés üres mezőt hagyva
+Kiinduló állapot: Megjelenik a bejelentkező képernyő.
+Teszt lépései: Felhasználó a bejelentkezés során üresen hagy valahány mezőt.
+Várható eredmény: A rendszer hibaüzenetet ad vissza.
+9.	Teszteset: CAFF fájl feltöltése alapeset
+Kiinduló állapot: Megjelenik a fájl feltöltő képernyő.
+Teszt lépései: A felhasználó egy megfelelő formátumú fájlt tölt fel, nem üresen hagyott név mezővel.
+Várható eredmény: A rendszer elmenti a feltöltött animációt.
+10.	Teszteset: CAFF fájl feltöltése nem megfelelő formátummal
+Kiinduló állapot: Megjelenik a fájl feltöltő képernyő.
+Teszt lépései: A felhasználó egy nem megfelelő formátumú fájlt tölt fel.
+Várható eredmény: A rendszer hibaüzenetet ad vissza.
+11.	Teszteset: CAFF fájl feltöltésekor üresen hagyja a név mezőt
+Kiinduló állapot: Megjelenik a fájl feltöltő képernyő.
+Teszt lépései: A felhasználó a kép feltöltésekor üresen hagyja a név mezőt.
+Várható eredmény: A rendszer hibaüzenetet ad vissza.
+12.	Teszteset: CAFF fájl letöltés alapeset
+Kiinduló állapot: Megjelenik az animációk listája.
+Teszt lépései: A felhasználó kiválasztja a letölteni kívánt animációt.
+Várható eredmény: Az eszköz letölti a rendszerből a kiválasztott animációt.
+13.	Teszteset: CAFF fájl keresés
+Kiinduló állapot: Megjelenik a kereső képernyő.
+Teszt lépései: A felhasználó beírja a keresni kívánt szót/szórészletet.
+Várható eredmény: A rendszer megjeleníti az összes olyan animációt, amelynek a nevében szerepel a beírt szórészlet.
+14.	Teszteset: CAFF fájlhoz megjegyzés írása alapeset
+Kiinduló állapot: Megjelenik a CAFF fájlhoz tartozó képernyő, ahol megjegyzést lehet hozzáfűzni.
+Teszt lépései: A felhasználó beírja a megjegyzést, a szövegdobozt nem hagyja üresen.
+Várható eredmény: A rendszer elmenti a hozzáfűzött megjegyzést.
+15.	Teszteset: CAFF fájlhoz megjegyzés írása üresen hagyott szövegdobozzal
+Kiinduló állapot: Megjelenik a CAFF fájlhoz tartozó képernyő, ahol megjegyzést lehet hozzáfűzni.
+Teszt lépései: A felhasználó beírja a megjegyzést, a szövegdobozt üresen hagyja.
+Várható eredmény: A rendszer hibaüzenetet dob.
+16.	Teszteset: Az adminisztrátor felhasználó, CAFF fájl nevet módosít
+Kiinduló állapot: Megjelenik az adminisztrátori képernyő a kiválasztott CAFF fájlhoz.
+Teszt lépései: Az adminisztrátor módosítja a CAFF fájl nevét.
+Várható eredmény: A rendszer elmenti a névmódosítást.
+17.	Teszteset: Az adminisztrátor felhasználó, CAFF fájlhoz tartozó megjegyzést módosít
+Kiinduló állapot: Megjelenik az adminisztrátori képernyő a kiválasztott CAFF fájlhoz.
+Teszt lépései: Az adminisztrátor módosítja a CAFF fájlhoz tartozó megjegyzést.
+Várható eredmény: A rendszer elmenti a megjegyzés módosítását.
+18.	Teszteset: Az adminisztrátor felhasználó, CAFF fájlhoz tartozó megjegyzést töröl
+Kiinduló állapot: Megjelenik az adminisztrátori képernyő a kiválasztott CAFF fájlhoz.
+Teszt lépései: Az adminisztrátor módosítja a CAFF fájlhoz tartozó megjegyzést.
+Várható eredmény: A rendszer elmenti a megjegyzés törlését.
+19.	Teszteset: Az adminisztrátor felhasználó, CAFF fájlt töröl adatokkal együtt
+Kiinduló állapot: Megjelenik az adminisztrátori képernyő a kiválasztott CAFF fájlhoz.
+Teszt lépései: Az adminisztrátor kitörli a CAFF fájlt a nevével és megjegyzésekkel együtt.
+Várható eredmény: A rendszer elmenti a törlést.
+20.	Teszteset: A felületen megfelelően megjelenik a kiválasztott animáció az adatokkal együtt
+Kiinduló állapot: Megjelenik az animációk listája.
+Teszt lépései: A felhasználó kiválasztja a megtekinteni kívánt animációt.
+Várható eredmény: A rendszer megfelelően megjeleníti a kiválasztott animációt nevével és hozzászólásokkal együtt.
+Biztonsági tesztelés:
+1.	Coding standard:
+A kiválasztott Coding standard a kiegészítő források között található SEI CERT Coding Standard.
+2.	Coding standard betartásához statikus elemző:
+A statikus elemzőnek a Visual Studio megfelelő pluginját fogjuk használni.
+3.	Natív CAFF parser dinamikus tesztelése:
+A CAFF parser dinamikus teszteléséhez a funkcionális tesztek 20. tesztesetét hajtjuk végre, így leellenőrizve, hogy a megfelelő animáció megjelenik-e a felületen. 
