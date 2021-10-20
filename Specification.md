@@ -66,7 +66,7 @@ A dataflow diagrammon (1.ábra) az asseteket és a köztük lévő kapcsolatokat
 #### Megszemélyesítés (Spoofing): 
   * Megpróbálnak más nevében bejelentkezni.
   * Egy felhasználó megpróbál adminisztrátorként bejelentkezni. 
-  * Megszemélyesítik a felhasználói adatbázist vagy egy másik komponenst es más jelzést adnak vissza a rendszer felé, mint ami az adatbázisból jönne. 
+  * Megszemélyesítik a felhasználói adatbázist vagy egy másik komponenst es más jelzést adnak vissza a rendszer felé, mint ami az adatbázisból jönne.
 #### Hamisítás (Tampering):
  * Megpróbálják megváltoztatni valaki más személyes adatát vagy más által feltöltött filokat és kommenteket. 
 #### Tevékenység letagadása (Repuidation):
@@ -76,12 +76,19 @@ A dataflow diagrammon (1.ábra) az asseteket és a köztük lévő kapcsolatokat
  * Megszemélyesítik az authentikációért felelős komponenst és megtagadják valaki számára a hozzáférést a rendszerbe.
 #### Információ szivárgás (Information disclosure): 
  * Mások személyes adatait az adatbázishoz hozzáférve kiszivárogtatják. 
- * Két komponens közti adatáramláskor kívülről belehallgatnak, így adatokat kinyerve a rendszerből. 
+ * Két komponens közti adatáramláskor kívülről belehallgatnak, így adatokat kinyerve a rendszerből.
+ * Nem megengedett kérést intéznek az adatbázishoz.
 #### Jogosultsági szint emelése (Elevation of privilage):
- * Az adatbázishoz hozzáférve megemeli valaki a saját jogosultsági szintjét adminisztrátorira. 
+ * Az adatbázishoz hozzáférve megemeli valaki a saját jogosultsági szintjét adminisztrátorira.
+ * Valamilyen kódot futását éri el a felhasználói felületen, vagy a rendszeren belül.
 ### Biztonsági mechanizmusok:
  * Authentikáció: Az alkalmazáshoz való hozzáférést egy jelszó alapú authentikációval biztosítjuk, melyhez a felhasználói adatokat titkosítva egy adatbázisban tároljuk. 
- * Jogosultságok vizsgálata (Authorization): Felhasználói műveletek során egy komponens ellenőrzi, hogy az adott felhasználónak van e jogosultsága a művelet elvégzéséhez. A jogosultság szintjét a felhasználói adatokkal együtt tároljuk. 
+ * Jogosultságok vizsgálata (Authorization): Felhasználói műveletek során egy komponens ellenőrzi, hogy az adott felhasználónak van e jogosultsága a művelet elvégzéséhez. A jogosultság szintjét a felhasználói adatokkal együtt tároljuk.
+ * Jelszavak titkosított (hashelt) tárolása
+ * Amennyiben webes technológiát használó klienst megvalósítása mellet düntünk, felkészülünk a következők kivédésére:
+   * Url alapú XSS támadások
+   * Tartalom alapú XSS támadások
+ * SQL injection elleni védekezési mechanizmusok használata
  * Naplózás: Egy komponens naplózza különböző felhasználói tevékenységeket, annak érdekében, hogy a rendszer felé irányuló támadásokat vagy azokat a felhasználókat, akik nem megengedetten próbálják használni az alkalmazást ki lehessen szűrni.
 
 # Design
